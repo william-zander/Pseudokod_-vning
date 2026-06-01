@@ -12,9 +12,9 @@
             //Five_HighestNumber();
             //Six_BinarySearch();
             //Seven_ListsOfNumbers();
-            Eight_SelectionSort();
-            Nine_CountVowels();
-            Ten_PrimeNumbers();
+            //Eight_SelectionSort();
+            //Nine_CountVowels();
+            //Ten_PrimeNumbers();
             Eleven_AddFromList();
         }
         private static void One_OddOrEven()
@@ -164,23 +164,55 @@
         private static void Nine_CountVowels()
         {
             Console.WriteLine("\n9. Denna metod tar ut alla vokaler i en mening, och visar upp enbart dem.");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Byt denna rad mot din lösning.");
-            Console.ForegroundColor = ConsoleColor.White;
+            Console.Write("skriv en mening.");
+            string Mening = Console.ReadLine();
+            Mening = Mening.ToLower();
+            int Nummer_vokaler = 0;
+            foreach (char C in Mening)
+            {
+              if ("aeiouåäö".Contains (C))
+              {
+                    Nummer_vokaler++;
+              }
+            }
+            Console.WriteLine($"antal vokaler är{Nummer_vokaler}");
         }
         private static void Ten_PrimeNumbers()
         {
             Console.WriteLine("\n10. Kontroll av ett heltal är ett primtal eller inte");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Byt denna rad mot din lösning.");
-            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("Ge dit nummer");
+            int tal = int.Parse(Console.ReadLine());
+            bool primtal = true;
+
+            if (tal < 2)
+            {
+                primtal = false;
+            }
+            else
+            {
+                for (int i = 2; i < tal; i++)
+                {
+                    if (tal % i == 0)
+                    {
+                        primtal = false;
+                        break;
+                    }
+                }
+            }
+            if (primtal)
+            {
+                Console.WriteLine(tal + " är ett primtal.");
+            }
+            else
+            {
+                Console.WriteLine(tal + " är inte ett primtal.");
+            }
         }
+        
         private static void Eleven_AddFromList()
         {
             Console.WriteLine("\n11. Metoden söker igenom en lista med tal, och försöker hitta två som kan adderas till ett valfritt måltal");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Byt denna rad mot din lösning.");
-            Console.ForegroundColor = ConsoleColor.White;
+            
         }
     }
 }
