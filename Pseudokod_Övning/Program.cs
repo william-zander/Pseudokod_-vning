@@ -5,16 +5,16 @@
         static void Main(string[] args)
         {
             Console.WriteLine("Välkommen till \"11 Övningar\"!");
-            //One_OddOrEven();
-            //Two_HigherLower();
-            //Three_FiftyIntegers();
-            //Four_Temperature();
-            //Five_HighestNumber();
-            //Six_BinarySearch();
-            //Seven_ListsOfNumbers();
-            //Eight_SelectionSort();
-            //Nine_CountVowels();
-            //Ten_PrimeNumbers();
+            One_OddOrEven();
+            Two_HigherLower();
+            Three_FiftyIntegers();
+            Four_Temperature();
+            Five_HighestNumber();
+            Six_BinarySearch();
+            Seven_ListsOfNumbers();
+            Eight_SelectionSort();
+            Nine_CountVowels();
+            Ten_PrimeNumbers();
             Eleven_AddFromList();
         }
         private static void One_OddOrEven()
@@ -28,7 +28,6 @@
             }
             else Console.WriteLine("Vänligen skriv in ett heltal.");
         }
-
         private static void Two_HigherLower()
         {
             Console.WriteLine("\n2. Ett test för att se vilket av två tal som är störst.");
@@ -47,7 +46,6 @@
             }
             else Console.WriteLine("Vänligen skriv in ett heltal.");
         }
-
         private static void Three_FiftyIntegers()
         {
             int summa = 0;
@@ -212,7 +210,27 @@
         private static void Eleven_AddFromList()
         {
             Console.WriteLine("\n11. Metoden söker igenom en lista med tal, och försöker hitta två som kan adderas till ett valfritt måltal");
-            
+            Console.WriteLine("Ange tal i arrayen separerade med mellanslag:");
+            int[] tal = Array.ConvertAll(Console.ReadLine().Split(), int.Parse);
+            Console.Write("Ange måltal: ");
+            int maltal = int.Parse(Console.ReadLine());
+            bool hittad = false;
+
+            for (int i = 0; i < tal.Length; i++)
+            {
+                for (int j = i + 1; j < tal.Length; j++)
+                {
+                    if (tal[i] + tal[j] == maltal)
+                    {
+                        Console.WriteLine($"Hittade: {tal[i]} + {tal[j]} = {maltal}");
+                        hittad = true;
+                    }
+                }
+            }
+            if (!hittad)
+            {
+                Console.WriteLine("Det finns inga två tal som adderas till måltalet.");
+            }
         }
     }
 }
