@@ -137,9 +137,29 @@
         private static void Eight_SelectionSort()
         {
             Console.WriteLine("\n8. En sorteringsalgoritm: Seclection Sort. Den tar en osorterad lista med nummer, och gör den sorterad.");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Detta är en lite svårare, men frivillig övning, testa gärna. Och: byt denna rad mot din lösning.");
-            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("Ange tal separerade med mellanslag:"); 
+            string input = Console.ReadLine();
+
+            int[] tal = Array.ConvertAll(input.Split(' '), int.Parse);
+
+            // Sortering
+            for (int i = 0; i < tal.Length - 1; i++)
+            {
+                for (int j = i + 1; j < tal.Length; j++)
+                {
+                    if (tal[i] > tal[j])
+                    {
+                        int temp = tal[i];
+                        tal[i] = tal[j];
+                        tal[j] = temp;
+                    }
+                }
+            }
+            Console.WriteLine("Talen i storleksordning:");
+            foreach (int t in tal)
+            {
+                Console.Write(t + " ");
+            }
         }
         private static void Nine_CountVowels()
         {
