@@ -9,9 +9,9 @@
             //Two_HigherLower();
             //Three_FiftyIntegers();
             //Four_Temperature();
-            Five_HighestNumber();
+            //Five_HighestNumber();
             //Six_BinarySearch();
-            Seven_ListsOfNumbers();
+            //Seven_ListsOfNumbers();
             Eight_SelectionSort();
             Nine_CountVowels();
             Ten_PrimeNumbers();
@@ -120,9 +120,19 @@
         private static void Seven_ListsOfNumbers()
         {
             Console.WriteLine("\n7. Från en lista med nummer väljs här enbart de jämna ut.");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Byt denna rad mot din lösning.");
-            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("Ange tal separerade med mellanslag:");
+            string input = Console.ReadLine();
+            int[] tal = input.Split(' ')
+                             .Select(int.Parse)
+                             .ToArray();
+            Console.WriteLine("Jämna tal:");
+            foreach (int nummer in tal)
+            {
+                if (nummer % 2 == 0)
+                {
+                    Console.WriteLine(nummer);
+                }
+            }
         }
         private static void Eight_SelectionSort()
         {
