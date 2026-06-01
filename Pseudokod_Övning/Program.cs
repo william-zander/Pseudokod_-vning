@@ -73,12 +73,11 @@
         }
         private static void Five_HighestNumber()
         {
+            Console.WriteLine("\n5. En undersökning som visar de största av två talet som ges.");
             Console.Write("Ange första talet: ");
             double tal1 = Convert.ToDouble(Console.ReadLine());
-
             Console.Write("Ange andra talet: ");
             double tal2 = Convert.ToDouble(Console.ReadLine());
-
             if (tal1 > tal2)
             {
                 Console.WriteLine("Det största talet är: " + tal1);
@@ -91,6 +90,7 @@
             {
                 Console.WriteLine("Talen är lika stora.");
             }
+        }
         private static void Six_BinarySearch()
         {
             Console.WriteLine("\n6. En sökalgoritm, som tar en lista på 20 nummer och letar efter ett önskat nummer i den.");
